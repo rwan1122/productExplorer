@@ -1,11 +1,22 @@
+import { useState } from 'react';
 import './ProductCard.css';
+import damagedImg from '../assets/failed.png';
 
 export function ProductCard({product}){
+  const [hasImgError, setHasImgError] = useState(false);
+
   return(
     <article className='productCardContainer'>
       <img 
-      src={product.thumbnail} 
-      alt={product.title} 
+      onError={() => {
+        setHasImgError(true)
+      }}
+      src={hasImgError
+        ? damagedImg
+        : product.thumbnail} 
+      alt={hasImgError
+        ? "Product image unavailable"
+        : product.title} 
       className="productImg" 
       loading='lazy' 
       decoding='async'
