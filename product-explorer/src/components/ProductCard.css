@@ -19,6 +19,15 @@
   box-shadow: 0 0 5px #ce8a96;
 }
 
+.productImgLoading{
+  opacity: 0;
+  transition: 0.3s;
+}
+
+.productImgLoaded{
+  opacity: 1;
+}
+
 .productTitle{
   /* font-family: Fredoka; */
   font-weight: 550;

@@ -4,6 +4,7 @@ import damagedImg from '../assets/failed.png';
 
 export function ProductCard({product}){
   const [hasImgError, setHasImgError] = useState(false);
+  const [isImgLoaded, setIsImgLoaded] = useState(false);
 
   return(
     <article className='productCardContainer'>
@@ -11,13 +12,16 @@ export function ProductCard({product}){
       onError={() => {
         setHasImgError(true)
       }}
+      onLoad={() => {
+        setIsImgLoaded(true)
+      }}
       src={hasImgError
         ? damagedImg
         : product.thumbnail} 
       alt={hasImgError
         ? "Product image unavailable"
         : product.title} 
-      className="productImg" 
+      className={`productImg ${isImgLoaded}? productImgLoaded : productImgLoading`} 
       loading='lazy' 
       decoding='async'
       width='250px'
