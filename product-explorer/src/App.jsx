@@ -107,7 +107,8 @@ function App() {
           Search products
           <div className='searchInputContainer'>
             <input id='search-input' 
-            type='search'
+            type='text'
+            autoComplete='off'
             className='searchInput' 
             placeholder='Enter product Name' 
             value={searchQuery}
