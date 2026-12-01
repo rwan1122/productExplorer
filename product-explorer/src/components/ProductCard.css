@@ -6,6 +6,10 @@
   margin: 0 auto;
 }
 
+.imgContainer{
+  position: relative;
+}
+
 .productImg{
   width: 100%;
   max-height: 300px;
@@ -15,7 +19,7 @@
   transition: 0.2s;
 }
 
-.productImg:hover{
+.imgContainer:hover .productImg{
   box-shadow: 0 0 5px #ce8a96;
 }
 
@@ -26,3 +30,16 @@
   min-height: 2.8em;
 }
 
+.heartBtn{
+  position: absolute;
+  left: 83%;
+  top: 10px;
+  z-index: 10;
+  cursor: pointer;
+  background-color: transparent;
+  border: none;
+}
+
+.heartImg{
+ 
+}
