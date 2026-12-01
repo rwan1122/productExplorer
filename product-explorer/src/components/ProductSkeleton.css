@@ -1,0 +1,47 @@
+.skeletonContainer{
+  min-width: 220px;
+}
+
+.skeleton{
+  background: linear-gradient(
+    90deg,
+    #e5e7eb 0%,
+    #f3f4f6 50%,
+    #e5e7eb 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s linear infinite;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+.productImgSkeleton {
+  height: 250px;
+}
+
+.productTitleSkeleton {
+  line-height: 1.4;
+  height: 2.8em;
+  margin: 12px 0;
+}
+
+.productPriceSkeleton {
+  width: 40%;
+  height: 14px;
+  margin: 0 0 12px;
+}
+
+.productCategorySkeleton {
+  width: 60%;
+  height: 14px;
+  margin: 0;
+}
+
+

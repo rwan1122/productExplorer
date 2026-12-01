@@ -1,7 +1,9 @@
 import { useState, useEffect } from 'react';
 import { ProductList } from './components/ProductList.jsx';
+import { ProductSkeleton } from './components/ProductSkeleton.jsx';
 import { fetchProducts } from './api/products.js';
-import clearIcon from './assets/clearIcon.svg';
+// import clearIcon from './assets/clearIcon.svg';
+import { UpperSection } from './components/UpperSection.jsx';
 import './App.css';
 
 
@@ -49,17 +51,20 @@ function App() {
     setRetryCount((count) => count + 1)
   }
 
-  function handleClearSearch(){
-    setSearchQuery('')
-  }
-  
-  if(isLoading){
+
+  if (isLoading) {
     return (
-      <p role='status'>
-        loading products...
-      </p>
-    )
-  };
+      <div className='appContainer'>
+        <UpperSection searchQuery={searchQuery} setSearchQuery={setSearchQuery} sortOption={sortOption} setSortOption={setSortOption} />
+
+        <div className="productListContainer">
+          {Array.from({ length: 6 }).map((_, index) => (
+            <ProductSkeleton key={index} />
+          ))}
+        </div>
+      </div>
+    );
+  }
 
   if(errorMessage){
     return (
@@ -95,48 +100,8 @@ function App() {
 
   return (
     <div className='appContainer'>
-      <header className='appHeader'>
-        <h1 className='appTitle'>Product Explorer</h1>
-        <p className='appDescription'>Browse products and search by name.</p>
-      </header>
 
-      <div className='searchBoxContainer'>
-        <label 
-          htmlFor='search-input' 
-          className='searchLabel'>
-          Search products
-          <div className='searchInputContainer'>
-            <input id='search-input' 
-            type='text'
-            autoComplete='off'
-            className='searchInput' 
-            placeholder='Enter product Name' 
-            value={searchQuery}
-            onChange={(event) => {
-              setSearchQuery(event.target.value)
-            }}/>
-            {searchQuery && (
-              <button type='button' className='clearSearchBtn' onClick={handleClearSearch}>
-                <img src={clearIcon}/>
-              </button>
-            )}
-          </div>
-        </label>
-
-        <select 
-        value={sortOption}
-        onChange = {((event) => {
-          setSortOption(event.target.value)
-        })}
-        aria-label='Sort products'
-        className='selectSortContainer'
-        >
-          <option value=''>Default order</option>
-          <option value="name-asc">Name: A to Z</option>
-          <option value="price-asc">Price: Low to high</option>
-          <option value="price-desc">Price: High to low</option>
-        </select>
-      </div>
+      <UpperSection searchQuery={searchQuery} setSearchQuery={setSearchQuery} sortOption={sortOption} setSortOption={setSortOption} />
 
       <div className='resultsCountContainer'>
         <p className='resultsCount'>
@@ -156,13 +121,16 @@ function App() {
             </div>
           : 
           <div className='productListContainer'>
-            <ProductList products={sortedProducts} />
+            <ProductList products={sortedProducts} isLoading={isLoading} />
           </div>
         }
       </>
+      
       
     </div>
   )
 }
 
 export default App;
+
+
