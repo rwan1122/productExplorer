@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
+import { useFavorites } from './hooks/useFavorites.js';
 import { ProductList } from './components/ProductList.jsx';
 import { ProductSkeleton } from './components/ProductSkeleton.jsx';
 import { fetchProducts } from './api/products.js';
 import { UpperSection } from './components/UpperSection.jsx';
-import { loadFavsFromStorage, saveFavsToStorage } from './storage/storage.js';
 import './App.css';
 
 
@@ -14,7 +14,7 @@ function App() {
   const [retryCount, setRetryCount] = useState(0);
   const [searchQuery, setSearchQuery] = useState('');
   const [sortOption, setSortOption] = useState('');
-  const [favorites, setFavorites] = useState(loadFavsFromStorage)
+  const {isFavorite, toggleFavorite} = useFavorites();
     
   useEffect(() => {
     let ignore = false;
@@ -52,19 +52,6 @@ function App() {
     setRetryCount((count) => count + 1)
   }
 
-  function toggleFavorite(id){
-    setFavorites((prev) => {
-      return prev.includes(id)
-      ? prev.filter((favId) => favId !== id)
-      : [...prev, id]
-    })
-  }
-
-  useEffect(() => {
-    saveFavsToStorage(favorites)
-  }, [favorites])
-
-  console.log("App favorites:", favorites);
 
   if (isLoading) {
     return (
@@ -135,9 +122,10 @@ function App() {
             </div>
           : 
           <div className='productListContainer'>
-            <ProductList products={sortedProducts} 
-            favorites={favorites} 
+            <ProductList products={sortedProducts}
+            isFavorite={isFavorite}
             onToggleFavorite={toggleFavorite} />
+            
           </div>
         }
       </>
