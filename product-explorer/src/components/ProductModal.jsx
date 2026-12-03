@@ -1,6 +1,21 @@
+import { useEffect } from 'react';
 import './ProductModal.css';
 
 export function ProductModal({product, onClose}){
+  useEffect(() => {
+    function handleKeydown(event){
+      if(event.key === "Escape"){
+        onClose();
+      }
+    }
+
+    window.addEventListener("keydown", handleKeydown);
+
+    return() => {
+      window.removeEventListener("keydown", handleKeydown);
+    };
+  },[onClose]);
+
   return(
     <div className="productModalBackdrop" onClick={onClose}>
       <div className="productModalContainer" 

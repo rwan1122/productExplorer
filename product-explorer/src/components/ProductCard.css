@@ -48,6 +48,7 @@
 
 .viewDetails{
   border: none;
+  outline: none;
   background-color: transparent;
   font-family: Fredoka;
   cursor: pointer;
