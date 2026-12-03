@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useFavorites } from './hooks/useFavorites.js';
 import { ProductList } from './components/ProductList.jsx';
 import { ProductSkeleton } from './components/ProductSkeleton.jsx';
+import { ProductModal } from './components/ProductModal.jsx';
 import { fetchProducts } from './api/products.js';
 import { UpperSection } from './components/UpperSection.jsx';
 import './App.css';
@@ -15,6 +16,7 @@ function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [sortOption, setSortOption] = useState('');
   const {isFavorite, toggleFavorite} = useFavorites();
+  const [selectedProduct, setSelectedProduct] = useState(null);
     
   useEffect(() => {
     let ignore = false;
@@ -121,12 +123,18 @@ function App() {
               </p>
             </div>
           : 
+          <>
           <div className='productListContainer'>
             <ProductList products={sortedProducts}
             isFavorite={isFavorite}
-            onToggleFavorite={toggleFavorite} />
-            
+            onToggleFavorite={toggleFavorite} 
+            onOpenProduct={setSelectedProduct} />
           </div>
+          
+          {selectedProduct&&
+            <ProductModal product={selectedProduct} onClose={() => setSelectedProduct(null)}/>
+          }
+          </>
         }
       </>
       

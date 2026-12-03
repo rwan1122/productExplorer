@@ -5,7 +5,7 @@ import regularHeart from '../assets/heart-regular-full.svg';
 import solidHeart from '../assets/heart-solid-full.svg';
 
 
-export function ProductCard({product, isFavorite, onToggleFavorite}){
+export function ProductCard({product, isFavorite, onToggleFavorite, onOpenProduct}){
   const [hasImgError, setHasImgError] = useState(false);
 
   return(
@@ -46,6 +46,11 @@ export function ProductCard({product, isFavorite, onToggleFavorite}){
       <h3 className="productTitle">{product.title}</h3>
       <p className="productPrice">$ {product.price}</p>
       <p className="productCategory">{product.category}</p>
+      <p className='viewDetailsContainer'>
+        <button type='button' className='viewDetails' onClick={() => onOpenProduct(product)}>
+          View details
+        </button>
+      </p>
     </article>
   )
 };

@@ -1,0 +1,61 @@
+.productModalBackdrop{
+  position: fixed;
+  z-index: 20;
+  top: 0;
+  left: 0;
+  /* transform: -50% -50%; */
+  background-color: #00000059;
+  width: 100%;
+}
+
+.productModalContainer{
+  min-width: 280px;
+  max-width: 45%;
+  max-height: 90vh;
+  overflow-y: auto;
+  scrollbar-width: none;
+  margin: 20px auto;
+  padding: 15px;
+  border-radius: 10px;
+  background-color: #f3ebed;
+}
+
+.productModalImgContainer{
+  background-color: white;
+  box-shadow: 0 0 3px Pink;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+}
+
+.productModalImg{
+  max-width: 98%;
+}
+
+#productModalTitle{
+  font-weight: 550;
+  text-align: center;
+}
+
+.productModalRate{
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ratingImg{
+  height: 20px;
+}
+
+.closeModalBtn{
+  display: block;
+  margin: auto;
+  cursor: pointer;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 20px;
+  background-color: #a53860;
+  color: white;
+  font-size: 16px;
+  font-family: Fredoka;
+}

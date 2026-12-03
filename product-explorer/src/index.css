@@ -2,6 +2,10 @@
   font-family: Fredoka;
 }
 
+body{
+  position: relative;
+}
+
 
 .fredoka-font {
   font-family: "Fredoka", sans-serif;

@@ -40,6 +40,17 @@
   border: none;
 }
 
-.heartImg{
- 
+
+
+.viewDetailsContainer{
+  text-align: center;
+}
+
+.viewDetails{
+  border: none;
+  background-color: transparent;
+  font-family: Fredoka;
+  cursor: pointer;
+  color: #a53860;
+  font-size: 16px;
 }
