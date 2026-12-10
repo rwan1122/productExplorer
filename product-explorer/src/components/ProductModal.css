@@ -1,3 +1,7 @@
+.modal-open{
+  overflow: hidden;
+}
+
 .productModalBackdrop{
   position: fixed;
   z-index: 20;
@@ -9,13 +13,14 @@
 }
 
 .productModalContainer{
+  position: relative;
   min-width: 280px;
   max-width: 45%;
   max-height: 90vh;
   overflow-y: auto;
   scrollbar-width: none;
   margin: 20px auto;
-  padding: 15px;
+  padding: 20px;
   border-radius: 10px;
   background-color: #f3ebed;
 }
@@ -60,3 +65,8 @@
   font-size: 16px;
   font-family: Fredoka;
 }
+
+.closeModalBtn:focus{
+  box-shadow: 0 0 4px black;
+}
+
