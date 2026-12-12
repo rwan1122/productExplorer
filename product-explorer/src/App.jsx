@@ -17,6 +17,7 @@ function App() {
   const [sortOption, setSortOption] = useState('');
   const {isFavorite, toggleFavorite} = useFavorites();
   const [selectedProduct, setSelectedProduct] = useState(null);
+  const [debouncedSearch, setDebouncedSearch] = useState('');
 
   const handleCloseModal = useCallback(() => {
     setSelectedProduct(null)
@@ -27,7 +28,7 @@ function App() {
 
     const loadProducts = async() => {
       try{
-        const data = await fetchProducts(searchQuery);
+        const data = await fetchProducts(debouncedSearch);
         if(!ignore){
           setProducts(data.products); 
         }
@@ -50,7 +51,17 @@ function App() {
     return () => {
       ignore = true;
     };
-  }, [retryCount, searchQuery]);
+  }, [retryCount, debouncedSearch]);
+
+  useEffect(() => {
+    const timeoutId = setTimeout(() => {
+      setDebouncedSearch(searchQuery)
+    }, 400)
+
+    return() => {
+      clearTimeout(timeoutId)
+    }
+  }, [searchQuery]);
 
   function handleRetry(){
     setErrorMessage('');
