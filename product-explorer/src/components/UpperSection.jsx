@@ -23,7 +23,7 @@ export function UpperSection({searchQuery, setSearchQuery, sortOption, setSortOp
             type='text'
             autoComplete='off'
             className='searchInput' 
-            placeholder='Enter product Name' 
+            placeholder='Search products' 
             value={searchQuery}
             onChange={(event) => {
               setSearchQuery(event.target.value)

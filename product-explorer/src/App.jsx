@@ -27,7 +27,7 @@ function App() {
 
     const loadProducts = async() => {
       try{
-        const data = await fetchProducts();
+        const data = await fetchProducts(searchQuery);
         if(!ignore){
           setProducts(data.products); 
         }
@@ -50,7 +50,7 @@ function App() {
     return () => {
       ignore = true;
     };
-  }, [retryCount]);
+  }, [retryCount, searchQuery]);
 
   function handleRetry(){
     setErrorMessage('');
@@ -88,11 +88,14 @@ function App() {
   };
 
 
-  const normalizedSearchQuery = searchQuery.trim().toLowerCase();
+  ///// search localy
+  // const normalizedSearchQuery = searchQuery.trim().toLowerCase();
 
-  const filteredProducts = normalizedSearchQuery === ''
-  ? products 
-  : products.filter((product) => product.title.toLowerCase().includes(normalizedSearchQuery));
+  // const filteredProducts = normalizedSearchQuery === ''
+  // ? products 
+  // : products.filter((product) => product.title.toLowerCase().includes(normalizedSearchQuery));
+
+  const filteredProducts = products;
 
   let sortedProducts = [...filteredProducts];
   sortedProducts = sortOption === 'name-asc'
