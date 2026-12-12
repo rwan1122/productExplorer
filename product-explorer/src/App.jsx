@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useFavorites } from './hooks/useFavorites.js';
 import { ProductList } from './components/ProductList.jsx';
 import { ProductSkeleton } from './components/ProductSkeleton.jsx';
@@ -17,6 +17,10 @@ function App() {
   const [sortOption, setSortOption] = useState('');
   const {isFavorite, toggleFavorite} = useFavorites();
   const [selectedProduct, setSelectedProduct] = useState(null);
+
+  const handleCloseModal = useCallback(() => {
+    setSelectedProduct(null)
+  }, [])
     
   useEffect(() => {
     let ignore = false;
@@ -132,7 +136,7 @@ function App() {
           </div>
           
           {selectedProduct&&
-            <ProductModal product={selectedProduct} onClose={() => setSelectedProduct(null)}/>
+            <ProductModal product={selectedProduct} onClose={handleCloseModal}/>
           }
           </>
         }
